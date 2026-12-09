@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注文完了 | My Café Online</title>
+    <link rel="stylesheet" th:href="@{/css/cafe.css}" href="/css/cafe.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>My Café Online</h1>
+    </header>
+    <main class="container">
+        <section class="order-panel order-complete">
+            <h2>ご注文ありがとうございました</h2>
+            <p>ご注文を受け付けました。</p>
+            <p>ご注文番号 <strong class="order-number-value" th:text="${order.id}"></strong></p>
+        </section>
+        <section class="order-panel">
+            <h3>注文情報</h3>
+            <dl class="order-details">
+                <dt>注文日時</dt>
+                <dd th:text="${#temporals.format(order.createdAt, 'yyyy年MM月dd日 HH:mm')}"></dd>
+                <dt>注文状態</dt>
+                <dd th:text="${order.status}"></dd>
+                <dt>氏名</dt>
+                <dd th:text="${order.customerName}"></dd>
+                <dt>メールアドレス</dt>
+                <dd th:text="${order.email}"></dd>
+                <dt>電話番号</dt>
+                <dd th:text="${order.phoneNumber}"></dd>
+            </dl>
+        </section>
+        <section th:replace="~{customer/order_summary :: items(${orderItems}, ${order.orderTotal})}"></section>
+        <nav class="order-actions">
+            <a th:href="@{/customer/products}" class="primary-button">商品一覧へ戻る</a>
+            <a th:href="@{/customer/dashboard}" class="primary-button">マイページへ戻る</a>
+        </nav>
+    </main>
+</body>
+</html>
